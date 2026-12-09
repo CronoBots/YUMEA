@@ -162,7 +162,7 @@
     const statusEl = document.getElementById('openStatus');
     if (statusEl) {
       const openNow = openDays.includes(dow) && now.getHours() >= 9 && now.getHours() < 18;
-      statusEl.textContent = openNow ? 'Ouvert maintenant' : 'Fermé actuellement · sur rendez-vous';
+      statusEl.textContent = openNow ? 'Ouvert maintenant · uniquement sur rendez-vous' : 'Fermé actuellement · uniquement sur rendez-vous';
       statusEl.classList.toggle('is-open', openNow);
     }
 
@@ -208,10 +208,16 @@
     });
 
     const val = (id) => document.getElementById(id).value.trim();
+    // « 2026-12-10 » → « jeudi 10/12/2026 » dans le message envoyé
+    const dateFr = (v) => {
+      if (!v) return '';
+      const d = new Date(v + 'T12:00:00');
+      return isNaN(d) ? v : d.toLocaleDateString('fr-BE', { weekday: 'long', day: '2-digit', month: '2-digit', year: 'numeric' });
+    };
     const buildText = () =>
       `Bonjour, je souhaite réserver un rendez-vous chez YUMÉA Wellness.\n\n` +
       `• Rituel : ${val('f-rituel')}\n` +
-      `• Date souhaitée : ${val('f-date')}\n` +
+      `• Date souhaitée : ${dateFr(val('f-date'))}\n` +
       `• Créneau : ${val('f-time')}\n` +
       `• Nom : ${val('f-name')}\n` +
       `• Téléphone : ${val('f-phone')}` +
