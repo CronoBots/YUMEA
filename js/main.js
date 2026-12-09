@@ -245,10 +245,10 @@
     // Pre-select ritual when arriving from a ritual card + adapte les créneaux
     document.querySelectorAll('[data-rituel]').forEach((a) => {
       a.addEventListener('click', () => {
+        // Première option correspondante (« ATSU » ne doit pas tomber sur « ShiATSU »)
         const key = a.dataset.rituel.toLowerCase();
-        Array.from(rituelSel.options).forEach((o) => {
-          if (o.textContent.toLowerCase().includes(key)) rituelSel.value = o.value;
-        });
+        const match = Array.from(rituelSel.options).find((o) => o.textContent.toLowerCase().includes(key));
+        if (match) rituelSel.value = match.value;
         buildSlots(selectedDuration());
       });
     });

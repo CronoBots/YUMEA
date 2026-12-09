@@ -142,6 +142,9 @@ section[id]:not(#hero){scroll-margin-top:84px}
 .nav__links a::after{content:"";position:absolute;left:0;bottom:-3px;width:0;height:1px;background:var(--gold-500);transition:width .35s var(--ease)}
 .nav__links a:hover{opacity:1;color:var(--gold-700)}
 .nav__links a:hover::after{width:100%}
+/* Bouton « Appeler » : visible uniquement avec le menu burger (téléphone, tablette) */
+.nav__call{display:none;align-items:center;gap:.45rem;margin-left:auto;padding:.55em 1.05em;border-radius:999px;background:var(--emerald);color:var(--cream-1);font-family:var(--font-sans);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;box-shadow:0 10px 22px -14px rgba(18,58,43,.8)}
+.nav__call svg{width:15px;height:15px;color:var(--gold-300)}
 .nav__burger{display:none;flex-direction:column;gap:5px;background:none;border:0;cursor:pointer;padding:6px}
 .nav__burger span{width:24px;height:1.5px;background:var(--emerald);transition:.35s var(--ease)}
 .nav__burger.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
@@ -159,7 +162,7 @@ section[id]:not(#hero){scroll-margin-top:84px}
 /* ---------- HERO ---------- */
 .hero{
   min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;
-  text-align:center;padding:7rem 1.25rem 5rem;
+  text-align:center;padding:7rem 1.25rem 8.5rem;
   background:radial-gradient(120% 80% at 50% 12%, #fbf6ec, var(--cream-1) 55%, var(--cream-2));
 }
 .hero::before,.hero::after{opacity:.14;top:0;width:340px;height:440px}
@@ -168,6 +171,16 @@ section[id]:not(#hero){scroll-margin-top:84px}
 .hero__script{font-size:clamp(2rem,6vw,3.1rem);color:var(--gold-600);line-height:1;margin-bottom:.3rem}
 .hero__title{font-family:var(--font-serif);font-weight:600;font-size:clamp(2.4rem,7vw,4.4rem);line-height:1.05;color:var(--emerald);margin:.2rem 0 1.1rem;text-wrap:balance}
 .hero__title .gold{font-style:italic;font-weight:500}
+/* Ligne mots-clés du H1 (Head Spa · Kobido · Flémalle) : discrète, façon eyebrow */
+.hero__kicker{display:block;font-family:var(--font-sans);font-weight:400;font-size:clamp(.66rem,1.6vw,.78rem);letter-spacing:.28em;text-transform:uppercase;color:var(--gold-700);line-height:1.6;margin:.5rem auto .9rem;max-width:34rem}
+/* Infos pratiques sous les boutons du hero : lieu/parking · rendez-vous · bons cadeaux */
+.hero__facts{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem 1.6rem;margin:1.6rem auto 0;padding:0}
+.hero__facts a{display:inline-flex;align-items:center;gap:.45rem;font-family:var(--font-sans);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--emerald);opacity:.85;transition:color .3s,opacity .3s;padding:.2rem 0}
+.hero__facts a:hover{opacity:1;color:var(--gold-700)}
+.hero__facts svg{width:17px;height:17px;color:var(--gold-600);flex:0 0 auto}
+/* Head Spa enfant : âge · durée · prix */
+.enfants__facts{margin-top:1.4rem}
+.enfants__facts .card__pill{margin-bottom:0}
 .hero__lead{font-family:var(--font-body);font-size:clamp(1.05rem,2vw,1.2rem);color:var(--ink-soft);max-width:540px;margin:0 auto 2.1rem}
 .hero__actions{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
 .hero__scroll{position:absolute;bottom:1.6rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:.65rem;z-index:2}
@@ -481,10 +494,12 @@ section[id]:not(#hero){scroll-margin-top:84px}
 @media (max-width:1150px){
   .nav__links,.btn--nav{display:none}
   .nav__burger{display:flex}
+  .nav__call{display:inline-flex}
 }
 /* Écrans courts (paysage, petites tablettes) : on masque l'indicateur de scroll */
 @media (max-height:760px){
   .hero__scroll{display:none}
+  .hero{padding-bottom:5rem}
 }
 @media (max-width:900px){
   .feature-row,.cards,.benefit-grid,.contact-grid,.duo,.steps,.footer__cols,.brand,.resa,.field-row{grid-template-columns:1fr}
