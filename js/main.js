@@ -51,6 +51,7 @@
       const target = document.querySelector(id);
       if (!target) return;
       e.preventDefault();
+      if (target.tagName === 'DETAILS') target.open = true; // ex. lien vers la carte des tarifs
       target.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth', block: 'start' });
     });
   });
@@ -258,6 +259,14 @@
         buildSlots(selectedDuration());
       });
     });
+  }
+
+  /* ---- Carte des tarifs : s'ouvre quand on y arrive par un lien (#tarifs) ---- */
+  const tarifs = document.getElementById('tarifs');
+  if (tarifs) {
+    const openTarifs = () => { if (location.hash === '#tarifs') tarifs.open = true; };
+    window.addEventListener('hashchange', openTarifs);
+    openTarifs();
   }
 
   /* ---- Current year ---- */
