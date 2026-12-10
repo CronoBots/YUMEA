@@ -11,7 +11,7 @@
   --emerald:#173d2c;
 
   --gold-700:#84611c;
-  --gold-600:#b0862f;
+  --gold-600:#9c7629;
   --gold-500:#c09a45;
   --gold-400:#cdaa5c;
   --gold-300:#ddc283;
@@ -452,7 +452,7 @@ section[id]:not(#hero){scroll-margin-top:84px}
 .brand__gallery{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;gap:.5rem;width:min(100%,420px);aspect-ratio:6/5;justify-self:center;margin:0}
 .brand__gallery .photo{width:100%;height:100%;aspect-ratio:auto}
 .brand__gallery .photo--main{grid-row:1 / span 2}
-.brand__tag{font-family:var(--font-sans);font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-600);margin-bottom:.5rem}
+.brand__tag{font-family:var(--font-sans);font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-700);margin-bottom:.5rem}
 .brand__title{font-family:var(--font-serif);font-weight:600;font-size:clamp(1.7rem,3vw,2.3rem);color:var(--emerald);line-height:1.12}
 .brand__intro{color:var(--ink-soft);margin:.9rem 0 1.4rem;max-width:52ch}
 .routine{list-style:none;display:flex;flex-direction:column;gap:.9rem}
@@ -584,7 +584,7 @@ section[id]:not(#hero){scroll-margin-top:84px}
    LIENS LÉGAUX (pied de page) · BANDEAU COOKIES · CARTE DIFFÉRÉE
    ============================================================ */
 .footer__legal-links{display:flex;flex-wrap:wrap;gap:.35rem 1.1rem;justify-content:center;align-items:center;margin:.2rem 0 1.1rem;line-height:1}
-.footer__legal-links a,.footer__cookie-btn{font-family:var(--font-sans);font-size:.74rem;letter-spacing:.08em;color:var(--cream-3);background:none;border:none;cursor:pointer;padding:0;transition:color .3s}
+.footer__legal-links a,.footer__cookie-btn{font-family:var(--font-sans);font-size:.74rem;letter-spacing:.08em;color:var(--cream-3);background:none;border:none;cursor:pointer;padding:.45rem 0;display:inline-block;transition:color .3s}
 .footer__legal-links a:hover,.footer__cookie-btn:hover{color:var(--gold-300)}
 .footer__legal-links .sep{color:rgba(231,219,197,.35);font-size:.7rem}
 
@@ -610,7 +610,7 @@ section[id]:not(#hero){scroll-margin-top:84px}
 .legal-nav__inner{max-width:1120px;margin:0 auto;padding:.9rem clamp(1.2rem,4vw,2rem);display:flex;align-items:center;justify-content:space-between;gap:1rem}
 .legal-nav__brand{display:flex;flex-direction:column;align-items:center;line-height:1;text-decoration:none}
 .legal-nav__name{font-family:var(--font-serif);font-weight:600;font-size:1.5rem;letter-spacing:.18em;color:var(--emerald);padding-left:.18em}
-.legal-nav__sub{font-family:var(--font-sans);font-size:.58rem;letter-spacing:.42em;text-transform:uppercase;color:var(--gold-600);margin-top:3px;padding-left:.42em}
+.legal-nav__sub{font-family:var(--font-sans);font-size:.58rem;letter-spacing:.42em;text-transform:uppercase;color:var(--gold-700);margin-top:3px;padding-left:.42em}
 .legal-nav__back{font-family:var(--font-sans);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--emerald);display:inline-flex;align-items:center;gap:.5rem;border:1px solid var(--gold-400);padding:.6rem 1.15rem;border-radius:999px;transition:background .3s,color .3s,border-color .3s}
 .legal-nav__back:hover{background:var(--emerald);color:#fff;border-color:var(--emerald)}
 
@@ -630,7 +630,7 @@ section[id]:not(#hero){scroll-margin-top:84px}
 
 .legal-section{margin-top:clamp(1.9rem,4vw,2.7rem);scroll-margin-top:88px}
 .legal-section h2{font-family:var(--font-serif);font-weight:600;font-size:clamp(1.3rem,2.8vw,1.65rem);color:var(--emerald);display:flex;gap:.7rem;align-items:baseline;margin-bottom:.7rem;line-height:1.2}
-.legal-section h2 .num{color:var(--gold-500);font-size:.9em;font-variant-numeric:tabular-nums}
+.legal-section h2 .num{color:var(--gold-700);font-size:.9em;font-variant-numeric:tabular-nums}
 .legal-section h3{font-family:var(--font-serif);font-weight:600;font-size:1.12rem;color:var(--emerald);margin:1.1rem 0 .3rem}
 .legal-section p{color:var(--ink-soft);line-height:1.75;margin-bottom:.7rem}
 .legal-section ul{margin:.3rem 0 .9rem;padding-left:1.3rem;color:var(--ink-soft)}
