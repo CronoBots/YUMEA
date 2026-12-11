@@ -330,9 +330,8 @@ section[id]:not(#hero){scroll-margin-top:84px}
 /* ---------- BIENFAITS ---------- */
 .benefits{background:var(--cream-2)}
 .benefit-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1rem,2.5vw,1.8rem);margin-top:clamp(2.5rem,5vw,3.5rem)}
-.benefit{display:flex;gap:1rem;align-items:center;text-align:left;background:#fff;border:1px solid var(--cream-3);border-radius:14px;padding:1.4rem 1.5rem;transition:transform .4s var(--ease),box-shadow .4s var(--ease)}
-.benefit:hover{transform:translateY(-4px);box-shadow:0 20px 40px -28px rgba(18,58,43,.4)}
-.benefit .badge{width:52px;height:52px}
+.benefit{display:flex;gap:1rem;align-items:flex-start;text-align:left;border-top:1px solid var(--gold-400);padding:1.15rem 0 .4rem}
+.benefit .dash{width:22px;margin-top:.72rem}
 .benefit p{font-family:var(--font-serif);font-size:1.2rem;color:var(--emerald);line-height:1.25}
 
 /* ---------- SUR-MESURE ---------- */
@@ -672,3 +671,11 @@ section[id]:not(#hero){scroll-margin-top:84px}
 .cookie__actions .btn{flex:1 1 0;padding:.6em .9em;font-size:.72rem;background:#fff}
 .cookie__actions .btn:hover{background:var(--gold-500)}
 @media (min-width:760px){.cookie.show{display:flex;align-items:center;gap:1.4rem}.cookie__text{margin:0;flex:1}.cookie__actions{flex:0 0 300px}}
+
+/* ---------- Tirets à la place des icônes rondes (demande de Jessica) ---------- */
+.dash{display:block;flex:0 0 auto;width:28px;height:2px;background:var(--gold-500)}
+.duo__card .dash,.contact-card .dash{width:36px;margin:0 auto 1.3rem}
+.cadeaux__cards .duo__card .dash{margin:0 0 .9rem}
+.gammes .dash,.enfants__item .dash{margin-top:.8em}
+.enfants__points .enfants__item .dash{margin-top:0}
+@media (max-width:900px){.cadeaux__cards .duo__card .dash{margin:0 auto 1rem}}
