@@ -255,7 +255,7 @@ section[id]:not(#hero){scroll-margin-top:84px}
 .cadeaux__cards .duo__card .badge{margin:0 0 .7rem}
 .frederic .split{align-items:start}
 .frederic__quote{font-family:var(--font-serif);font-style:italic;font-size:clamp(1.2rem,2.6vw,1.65rem);color:var(--emerald);max-width:760px;margin:clamp(2.5rem,5vw,3.5rem) auto 0;line-height:1.5}
-.frederic__duo{display:grid;grid-template-columns:1fr 1fr;gap:clamp(.8rem,2vw,1.2rem);max-width:760px;margin:clamp(2.2rem,4vw,3rem) auto 0}
+.frederic__duo{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(.6rem,1.6vw,1rem);max-width:980px;margin:clamp(2.2rem,4vw,3rem) auto 0}
 .frederic__duo .photo{aspect-ratio:3/4}
 .frederic__offer{max-width:640px;margin:clamp(2.2rem,4vw,3rem) auto 0;background:#fff;border:1px solid var(--cream-3);border-radius:18px;padding:clamp(1.6rem,3vw,2.2rem);box-shadow:0 20px 45px -32px rgba(18,58,43,.35)}
 .frederic__offer-head{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:1.3rem;padding-bottom:1.2rem;border-bottom:1px solid var(--cream-3)}
@@ -553,7 +553,7 @@ section[id]:not(#hero){scroll-margin-top:84px}
   .institut__tile--facade{aspect-ratio:4/3}
   .i-cab{aspect-ratio:1}
   .i-sus{aspect-ratio:2/1}
-  .frederic__duo{grid-template-columns:1fr}
+  .frederic__duo{grid-template-columns:1fr 1fr}
   .cadeaux__layout{grid-template-columns:1fr;gap:1.4rem}
   .cadeaux__photo{width:min(20rem,100%);max-width:none;margin:0 auto;aspect-ratio:3/4}
   .cadeaux__cards .duo__card{text-align:center}
