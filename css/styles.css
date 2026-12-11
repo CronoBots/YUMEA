@@ -245,14 +245,12 @@ section[id]:not(#hero){scroll-margin-top:84px}
 .photo--portrait{aspect-ratio:4/5;max-width:440px;margin:0 auto}
 .partage__photo{aspect-ratio:3/4;max-width:440px;margin:0 auto}
 .partage__note{font-family:var(--font-serif);font-style:italic;font-size:1.15rem;color:var(--gold-700);margin-top:1.6rem}
-.cadeaux__layout{display:grid;grid-template-columns:minmax(0,330px) 1fr;gap:clamp(1rem,2.2vw,1.6rem);align-items:stretch;max-width:940px;margin:clamp(1.8rem,3.5vw,2.6rem) auto 0}
-.cadeaux__photo{max-width:none;margin:0;position:relative;overflow:hidden}
-.cadeaux__photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 42%}
-.cadeaux__cards{display:flex;flex-direction:column;gap:clamp(.6rem,1.2vw,.9rem)}
-.cadeaux__cards .duo__card{margin:0;display:flex;flex-direction:column;justify-content:center;text-align:left;padding:clamp(1.3rem,2.2vw,1.8rem) clamp(1.4rem,2.4vw,2rem)}
+.cadeaux__gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(.6rem,1.6vw,1rem);max-width:940px;margin:clamp(1.8rem,3.5vw,2.6rem) auto 0}
+.cadeaux__gallery .photo{aspect-ratio:3/4}
+.cadeaux__cards{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(.6rem,1.6vw,1rem);max-width:940px;margin:clamp(1rem,2vw,1.4rem) auto 0}
+.cadeaux__cards .duo__card{margin:0;display:flex;flex-direction:column;justify-content:flex-start;text-align:left;padding:clamp(1.3rem,2.2vw,1.8rem) clamp(1.4rem,2.4vw,2rem)}
 .cadeaux__cards .duo__card h3{margin-bottom:.4rem}
 .cadeaux__cards .duo__card p{font-size:.98rem;line-height:1.5}
-.cadeaux__cards .duo__card .badge{margin:0 0 .7rem}
 .frederic .split{align-items:start}
 .frederic__quote{font-family:var(--font-serif);font-style:italic;font-size:clamp(1.2rem,2.6vw,1.65rem);color:var(--emerald);max-width:760px;margin:clamp(2.5rem,5vw,3.5rem) auto 0;line-height:1.5}
 .frederic__duo{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(.6rem,1.6vw,1rem);max-width:980px;margin:clamp(2.2rem,4vw,3rem) auto 0}
@@ -553,10 +551,10 @@ section[id]:not(#hero){scroll-margin-top:84px}
   .i-cab{aspect-ratio:1}
   .i-sus{aspect-ratio:2/1}
   .frederic__duo{grid-template-columns:1fr 1fr}
-  .cadeaux__layout{grid-template-columns:1fr;gap:1.4rem}
-  .cadeaux__photo{width:min(20rem,100%);max-width:none;margin:0 auto;aspect-ratio:3/4}
+  .cadeaux__gallery{grid-template-columns:1fr 1fr;max-width:24rem}
+  .cadeaux__main{grid-column:1/-1;order:-1}
+  .cadeaux__cards{grid-template-columns:1fr;max-width:30rem}
   .cadeaux__cards .duo__card{text-align:center}
-  .cadeaux__cards .duo__card .badge{margin:0 auto 1rem}
   .enfants__points{grid-template-columns:1fr;max-width:26rem;margin-left:auto;margin-right:auto}
   .expertise{text-align:left;max-width:30rem;margin-left:auto;margin-right:auto}
   .carousel__nav{display:none}
