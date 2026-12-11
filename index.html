@@ -43,7 +43,7 @@
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/eb-garamond-400.woff2" crossorigin />
 
   <link rel="stylesheet" href="css/fonts.css?v=2" />
-  <link rel="stylesheet" href="css/styles.css?v=43" />
+  <link rel="stylesheet" href="css/styles.css?v=45" />
 
   <script type="application/ld+json">
   {
@@ -145,14 +145,20 @@
       </a>
 
       <nav class="nav__links" aria-label="Navigation principale">
-        <a href="#rituels">Les rituels</a>
-        <a href="#kobido">Kobido</a>
         <a href="#fondatrice">La fondatrice</a>
-        <a href="#enfants">Enfants</a>
-        <a href="#frederic">Shiatsu</a>
+        <a href="#headspa">Head Spa japonais</a>
+        <a href="#kobido">Kobido</a>
+        <a href="#enfants">Soins enfants</a>
+        <div class="nav__group">
+          <a href="#frederic" aria-haspopup="true">Frédéric Séré</a>
+          <div class="nav__sub">
+            <a href="#massage-assis">Massage assis</a>
+            <a href="#fasciatherapie">Massage thérapeutique</a>
+          </div>
+        </div>
         <a href="#produits">Produits</a>
+        <a href="#cadeaux">Bons cadeaux</a>
         <a href="#avis">Avis</a>
-        <a href="#cadeaux">Offrir</a>
         <a href="#contact">Contact</a>
       </nav>
 
@@ -172,14 +178,16 @@
   <!-- Drawer mobile -->
   <div class="drawer" id="drawer" aria-hidden="true">
     <nav class="drawer__links" aria-label="Navigation mobile">
-      <a href="#rituels">Les rituels</a>
-      <a href="#kobido">Kobido</a>
       <a href="#fondatrice">La fondatrice</a>
-      <a href="#enfants">Enfants</a>
-      <a href="#frederic">Shiatsu</a>
+      <a href="#headspa">Head Spa japonais</a>
+      <a href="#kobido">Kobido</a>
+      <a href="#enfants">Soins enfants</a>
+      <a href="#frederic">Frédéric Séré</a>
+      <a href="#massage-assis" class="drawer__sub">Massage assis</a>
+      <a href="#fasciatherapie" class="drawer__sub">Massage thérapeutique</a>
       <a href="#produits">Produits</a>
+      <a href="#cadeaux">Bons cadeaux</a>
       <a href="#avis">Avis</a>
-      <a href="#cadeaux">Offrir</a>
       <a href="#contact">Contact</a>
       <a href="#reservation" class="btn btn--primary drawer__cta">Réserver</a>
     </nav>
@@ -970,6 +978,6 @@
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V6M6 12l6-6 6 6"/></svg>
   </button>
 
-  <script src="js/main.js?v=8" defer></script>
+  <script src="js/main.js?v=9" defer></script>
 </body>
 </html>

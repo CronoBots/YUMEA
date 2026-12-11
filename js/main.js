@@ -52,6 +52,10 @@
       if (!target) return;
       e.preventDefault();
       if (target.tagName === 'DETAILS') target.open = true; // ex. lien vers la carte des tarifs
+      // Une cible encore « en attente d'apparition » est décalée de 26px : on l'affiche d'abord,
+      // sinon le défilement s'arrête trop bas et le haut passe sous le menu.
+      const rv = target.closest('.reveal:not(.in)');
+      if (rv) { rv.style.transition = 'none'; rv.classList.add('in'); void rv.offsetWidth; rv.style.transition = ''; }
       target.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth', block: 'start' });
     });
   });
