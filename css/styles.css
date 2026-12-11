@@ -101,7 +101,7 @@ section[id]:not(#hero){scroll-margin-top:84px}
 .ornament{display:flex;align-items:center;justify-content:center;gap:1rem;margin:1.4rem auto;max-width:340px}
 .ornament .orn-line{height:1px;flex:1;background:linear-gradient(90deg,transparent,var(--gold-400))}
 .ornament .orn-line:last-child{background:linear-gradient(90deg,var(--gold-400),transparent)}
-.ornament .orn-mark{color:var(--gold-500);font-size:1rem;line-height:1}
+.ornament .orn-mark{flex:0 0 auto;width:26px;height:20px;background:url(../assets/lotus.svg) center/contain no-repeat}
 .ornament--left{justify-content:flex-start;margin-left:0}
 .ornament--left .orn-line{background:linear-gradient(90deg,var(--gold-400),transparent);max-width:120px}
 
@@ -679,3 +679,4 @@ section[id]:not(#hero){scroll-margin-top:84px}
 .gammes .dash,.enfants__item .dash{margin-top:.8em}
 .enfants__points .enfants__item .dash{margin-top:0}
 @media (max-width:900px){.cadeaux__cards .duo__card .dash{margin:0 auto 1rem}}
+@media (max-width:600px){.hero__kicker-sep{display:none}.hero__kicker-place{display:block;margin-top:.45em}}

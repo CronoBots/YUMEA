@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 48" fill="none" stroke="url(#g)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+  <defs><linearGradient id="g" gradientUnits="userSpaceOnUse" x1="4" y1="46" x2="60" y2="4"><stop offset="0" stop-color="#e2c66f"/><stop offset=".55" stop-color="#b38b35"/><stop offset="1" stop-color="#7c5f27"/></linearGradient></defs>
+  <path d="M32 44C22 34 22 14 32 4c10 10 10 30 0 40Z"/>
+  <path d="M32 44C17 42 9 30 11 13c6 0 11 2 13.9 6.4"/>
+  <path d="M32 44c15-2 23-14 21-31-6 0-11 2-13.9 6.4"/>
+  <path d="M32 44C20 47 8 42 3 30c3.5-1 7-.5 10.4.9"/>
+  <path d="M32 44c12 3 24-2 29-14-3.5-1-7-.5-10.4.9"/>
+</svg>
