@@ -296,6 +296,21 @@ section[id]:not(#hero){scroll-margin-top:84px}
 .tarifs h3 small{font-family:var(--font-sans);font-weight:400;font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-700);margin-left:.5rem}
 .tarifs .note{margin-top:1.3rem;max-width:none}
 .tarifs .note a{color:var(--emerald);border-bottom:1px solid var(--gold-400)}
+/* Mes collaborations */
+.collab__grid{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(1rem,2.4vw,1.6rem);max-width:940px;margin:clamp(1.8rem,3.5vw,2.6rem) auto 0;align-items:start}
+.collab__card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--cream-3);border-radius:18px;overflow:hidden;box-shadow:0 20px 45px -32px rgba(18,58,43,.35)}
+.collab__photo{aspect-ratio:1/1;overflow:hidden}
+.collab__photo img{width:100%;height:100%;object-fit:cover;display:block}
+.collab__body{display:flex;flex-direction:column;gap:.55rem;padding:clamp(1.3rem,2.4vw,1.8rem) clamp(1.4rem,2.6vw,2rem) clamp(1.5rem,2.6vw,2rem)}
+.collab__role{font-family:var(--font-sans);font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-700)}
+.collab__body h3{font-family:var(--font-serif);font-weight:500;font-size:1.65rem;line-height:1.15;color:var(--emerald)}
+.collab__body p{font-size:1rem;line-height:1.55}
+.collab__quote{margin:.35rem 0 0;padding-left:1rem;border-left:2px solid var(--gold-400);font-family:var(--font-serif);font-style:italic;font-size:1.12rem;line-height:1.5;color:var(--emerald)}
+.collab__link{align-self:flex-start;margin-top:.5rem;padding:.35rem 0;font-family:var(--font-sans);font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-700);border-bottom:1px solid var(--gold-400)}
+.collab__link::after{content:" →"}
+.collab__link:hover{color:var(--emerald);border-color:var(--emerald)}
+@media (max-width:900px){.collab__grid{grid-template-columns:1fr;max-width:30rem}}
+
 /* Bon cadeau : formulaire de composition */
 .gift{max-width:760px;margin:clamp(2.2rem,4.5vw,3rem) auto 0;text-align:left}
 .gift__title{font-family:var(--font-serif);font-weight:500;font-size:clamp(1.55rem,2.6vw,1.95rem);color:var(--emerald);line-height:1.15}
