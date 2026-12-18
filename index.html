@@ -43,7 +43,7 @@
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/eb-garamond-400.woff2" crossorigin />
 
   <link rel="stylesheet" href="css/fonts.css?v=2" />
-  <link rel="stylesheet" href="css/styles.css?v=46" />
+  <link rel="stylesheet" href="css/styles.css?v=47" />
 
   <script type="application/ld+json">
   {
@@ -673,12 +673,87 @@
         </article>
       </div>
 
+      <div class="container">
+        <form class="resa__form gift reveal" id="giftForm" novalidate>
+          <h3 class="gift__title">Composez votre bon cadeau</h3>
+          <p class="gift__intro">Choisissez le bon, puis un soin précis ou un montant. Nous vous recontactons pour finaliser.</p>
+
+          <fieldset>
+            <legend><span class="gift__step">1</span>Votre bon</legend>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="g-bon" value="yumea" data-label="Bon YUMÉA Wellness" checked /><span><b>Bon YUMÉA Wellness</b><small>Head&nbsp;Spa japonais, Kobido, soins enfants</small></span></label>
+              <label class="choice"><input type="radio" name="g-bon" value="fred" data-label="Bon Frédéric Séré (massage assis &amp; fasciathérapie)" /><span><b>Bon Frédéric Séré</b><small>Massage assis &amp; fasciathérapie</small></span></label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend><span class="gift__step">2</span>Vous offrez</legend>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="g-mode" value="soin" checked /><span><b>Un soin</b><small>La valeur suit le soin choisi</small></span></label>
+              <label class="choice"><input type="radio" name="g-mode" value="montant" /><span><b>Un montant</b><small>Le soin reste au choix de la personne</small></span></label>
+            </div>
+            <div class="field gift__sub" id="g-soin-wrap">
+              <label for="g-soin">Soin offert</label>
+              <select id="g-soin">
+                <option value="" disabled selected>Choisir un soin…</option>
+                  <option data-bon="yumea" data-price="80">Rituel SAKURA, Head Spa japonais — 50 min · 80€</option>
+                  <option data-bon="yumea" data-price="130">Rituel ATSU, Head Spa japonais — 90 min · 130€</option>
+                  <option data-bon="yumea" data-price="80">Massage facial Kobido — 60 min · 80€</option>
+                  <option data-bon="yumea" data-price="95">Kobido avec masque — 75 min · 95€</option>
+                  <option data-bon="yumea" data-price="160">Kobido + Head Spa japonais — 2 h · 160€</option>
+                  <option data-bon="yumea" data-price="40">Head Spa enfant (3 à 14 ans) — 30 min · 40€</option>
+                  <option data-bon="yumea" data-price="40">Soin du visage enfant (3 à 14 ans) — 30 min · 40€</option>
+                  <option data-bon="yumea" data-price="60">Rituel Kuromi, enfant — 60 min · 60€</option>
+                  <option data-bon="fred" data-price="45">Massage assis, séance découverte — 30 min · 45€</option>
+                  <option data-bon="fred" data-price="75">Massage assis, séance approfondie — 60 min · 75€</option>
+                  <option data-bon="fred" data-price="120">Fasciathérapie — 2 h · 120€</option>
+              </select>
+            </div>
+            <fieldset class="gift__sub" id="g-amount-wrap" hidden>
+              <legend class="gift__sublegend">Montant du bon</legend>
+              <div class="chips"><label class="chip"><input type="radio" name="g-amount" value="50" /><span>50&nbsp;€</span></label><label class="chip"><input type="radio" name="g-amount" value="80" /><span>80&nbsp;€</span></label><label class="chip"><input type="radio" name="g-amount" value="100" /><span>100&nbsp;€</span></label><label class="chip"><input type="radio" name="g-amount" value="150" /><span>150&nbsp;€</span></label><label class="chip"><input type="radio" name="g-amount" value="autre" /><span>Autre montant</span></label></div>
+              <div class="field gift__other" id="g-other-wrap" hidden><label for="g-other">Autre montant (€)</label><input type="number" id="g-other" min="1" step="1" inputmode="numeric" placeholder="ex. 120" /></div>
+            </fieldset>
+          </fieldset>
+
+          <fieldset>
+            <legend><span class="gift__step">3</span>Pour qui&nbsp;? <span class="opt">(facultatif)</span></legend>
+            <div class="field-row">
+              <div class="field"><label for="g-for">Prénom de la personne</label><input type="text" id="g-for" /></div>
+              <div class="field"><label for="g-from">De la part de</label><input type="text" id="g-from" /></div>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend><span class="gift__step">4</span>Réception du bon</legend>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="g-recv" value="mail" checked /><span><b>Par e-mail</b><small>Le bon vous est envoyé par e-mail</small></span></label>
+              <label class="choice"><input type="radio" name="g-recv" value="institut" /><span><b>À l'institut</b><small>À retirer sur rendez-vous</small></span></label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend><span class="gift__step">5</span>Vos coordonnées</legend>
+            <div class="field-row">
+              <div class="field"><label for="g-name">Prénom &amp; nom</label><input type="text" id="g-name" autocomplete="name" required /></div>
+              <div class="field"><label for="g-phone">Téléphone</label><input type="tel" id="g-phone" autocomplete="tel" required /></div>
+            </div>
+            <div class="field"><label for="g-email">E-mail <span class="opt" id="g-email-opt">(pour recevoir le bon)</span></label><input type="email" id="g-email" autocomplete="email" /></div>
+            <div class="field"><label for="g-msg">Message <span class="opt">(facultatif)</span></label><textarea id="g-msg" rows="2"></textarea></div>
+          </fieldset>
+
+          <div class="gift__value" aria-live="polite"><span>Valeur du bon</span><strong id="g-value">—</strong></div>
+          <p class="resa__note" id="giftNote" role="alert" hidden></p>
+          <div class="resa__actions">
+            <button type="button" class="btn btn--primary btn--lg" id="giftWa">Envoyer via WhatsApp</button>
+            <button type="button" class="btn btn--ghost btn--lg" id="giftMail">Envoyer par e-mail</button>
+          </div>
+          <p class="resa__legal">Il s'agit d'une <b>demande</b> de bon cadeau&nbsp;: nous vous recontactons rapidement pour le règlement et l'envoi du bon.</p>
+        </form>
+      </div>
+
       <div class="container center">
-        <div class="cadeaux__cta reveal">
-          <a href="https://wa.me/32498691136?text=Bonjour%2C%20je%20souhaite%20offrir%20un%20bon%20cadeau%20YUM%C3%89A%20Wellness." target="_blank" rel="noopener" class="btn btn--primary btn--lg">Offrir un bon cadeau</a>
-          <a href="mailto:contact@yumea-wellness.be?subject=Bon%20cadeau%20YUM%C3%89A%20Wellness" class="btn btn--ghost btn--lg">Demander par e-mail</a>
-        </div>
-        <p class="note reveal">Un doute sur le rituel à offrir&nbsp;? Nous vous conseillons avec plaisir.<br />Le retrait d'un bon cadeau à l'institut se fait uniquement sur rendez-vous.</p>
+        <p class="note reveal">Un doute sur le soin à offrir&nbsp;? Nous vous conseillons avec plaisir.<br />Le retrait d'un bon cadeau à l'institut se fait uniquement sur rendez-vous.</p>
       </div>
     </section>
 
@@ -955,7 +1030,7 @@
 
       <p class="footer__credits">
         Crédit photos&nbsp;: <a href="https://981.be" target="_blank" rel="noopener">Frédéric Séré – Studio 981</a>.<br />
-        Création du site&nbsp;: <a href="https://www.digitalconcept.be" target="_blank" rel="noopener">Vincent Buron – Digital Concept</a>.
+        Création du site&nbsp;: Vincent Buron – Uploaded.
       </p>
 
       <p class="footer__legal">
@@ -981,6 +1056,6 @@
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V6M6 12l6-6 6 6"/></svg>
   </button>
 
-  <script src="js/main.js?v=9" defer></script>
+  <script src="js/main.js?v=10" defer></script>
 </body>
 </html>

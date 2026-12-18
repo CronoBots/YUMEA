@@ -265,6 +265,114 @@
     });
   }
 
+  /* ---- Bon cadeau : choix du bon, puis d'un soin ou d'un montant ---- */
+  const giftForm = document.getElementById('giftForm');
+  if (giftForm) {
+    const soinSel = document.getElementById('g-soin');
+    const soinWrap = document.getElementById('g-soin-wrap');
+    const amountWrap = document.getElementById('g-amount-wrap');
+    const otherWrap = document.getElementById('g-other-wrap');
+    const otherInp = document.getElementById('g-other');
+    const valueEl = document.getElementById('g-value');
+    const emailOpt = document.getElementById('g-email-opt');
+    const note = document.getElementById('giftNote');
+    // Toutes les options sont dans le HTML ; on ne garde que celles du bon choisi
+    // (masquer une <option> ne marche pas sur iPhone, d'où la reconstruction)
+    const allSoins = Array.from(soinSel.querySelectorAll('option[data-bon]')).map((o) => o.cloneNode(true));
+    const placeholder = soinSel.querySelector('option[value=""]').cloneNode(true);
+
+    const v = (id) => document.getElementById(id).value.trim();
+    const checked = (name) => giftForm.querySelector(`input[name="${name}"]:checked`);
+    const radio = (name) => (checked(name) ? checked(name).value : '');
+
+    const fillSoins = () => {
+      const bon = radio('g-bon');
+      soinSel.innerHTML = '';
+      soinSel.appendChild(placeholder.cloneNode(true));
+      allSoins.filter((o) => o.dataset.bon === bon).forEach((o) => soinSel.appendChild(o.cloneNode(true)));
+      soinSel.selectedIndex = 0;
+    };
+    const amount = () => {
+      if (radio('g-mode') === 'soin') {
+        const o = soinSel.selectedOptions[0];
+        return o && o.dataset.price ? Number(o.dataset.price) : 0;
+      }
+      if (radio('g-amount') === 'autre') {
+        const n = Math.round(Number(otherInp.value));
+        return n > 0 ? n : 0;
+      }
+      return Number(radio('g-amount')) || 0;
+    };
+    const sync = () => {
+      const mode = radio('g-mode');
+      soinWrap.hidden = mode !== 'soin';
+      amountWrap.hidden = mode !== 'montant';
+      otherWrap.hidden = !(mode === 'montant' && radio('g-amount') === 'autre');
+      const a = amount();
+      valueEl.textContent = a ? `${a} €` : '—';
+      emailOpt.textContent = radio('g-recv') === 'mail' ? '(pour recevoir le bon)' : '(facultatif)';
+    };
+    giftForm.querySelectorAll('input[name="g-bon"]').forEach((r) => r.addEventListener('change', fillSoins));
+    giftForm.querySelectorAll('input[name="g-amount"]').forEach((r) =>
+      r.addEventListener('change', () => { if (r.value === 'autre') setTimeout(() => otherInp.focus(), 0); })
+    );
+    giftForm.addEventListener('change', sync);
+    giftForm.addEventListener('input', sync);
+    fillSoins();
+    sync();
+
+    const showNote = (msg, field) => {
+      note.hidden = false;
+      note.textContent = msg;
+      if (field) field.focus();
+      return false;
+    };
+    const isValid = () => {
+      const mode = radio('g-mode');
+      if (mode === 'soin' && !soinSel.value) return showNote('Merci de choisir le soin à offrir.', soinSel);
+      if (mode === 'montant' && !amount()) {
+        return showNote('Merci de choisir le montant du bon.', radio('g-amount') === 'autre' ? otherInp : null);
+      }
+      if (!v('g-name')) return showNote('Merci d’indiquer votre prénom et votre nom.', document.getElementById('g-name'));
+      if (!v('g-phone')) return showNote('Merci d’indiquer votre numéro de téléphone.', document.getElementById('g-phone'));
+      if (radio('g-recv') === 'mail' && !/^\S+@\S+\.\S+$/.test(v('g-email'))) {
+        return showNote('Merci d’indiquer votre e-mail pour recevoir le bon.', document.getElementById('g-email'));
+      }
+      note.hidden = true;
+      return true;
+    };
+
+    const bonLabel = () => (checked('g-bon') ? checked('g-bon').dataset.label : '');
+    const soinName = () => v('g-soin').split(' — ')[0];
+    const buildText = () => {
+      const a = amount();
+      const what = radio('g-mode') === 'soin'
+        ? `• Soin offert : ${v('g-soin')}\n• Valeur : ${a} €\n`
+        : `• Montant : ${a} € (soin au choix de la personne)\n`;
+      const recv = radio('g-recv') === 'mail' ? 'par e-mail' : 'à retirer à l’institut (sur rendez-vous)';
+      return `Bonjour, je souhaite offrir un bon cadeau.\n\n` +
+        `• Bon : ${bonLabel()}\n` + what +
+        (v('g-for') ? `• Pour : ${v('g-for')}\n` : '') +
+        (v('g-from') ? `• De la part de : ${v('g-from')}\n` : '') +
+        `• Réception : ${recv}\n` +
+        `• Nom : ${v('g-name')}\n` +
+        `• Téléphone : ${v('g-phone')}` +
+        (v('g-email') ? `\n• E-mail : ${v('g-email')}` : '') +
+        (v('g-msg') ? `\n• Message : ${v('g-msg')}` : '');
+    };
+
+    document.getElementById('giftWa').addEventListener('click', () => {
+      if (!isValid()) return;
+      window.open('https://wa.me/32498691136?text=' + encodeURIComponent(buildText()), '_blank', 'noopener');
+    });
+    document.getElementById('giftMail').addEventListener('click', () => {
+      if (!isValid()) return;
+      const subject = `Bon cadeau — ${radio('g-mode') === 'soin' ? soinName() : amount() + ' €'}`;
+      window.location.href =
+        'mailto:contact@yumea-wellness.be?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(buildText());
+    });
+  }
+
   /* ---- Carte des tarifs : s'ouvre quand on y arrive par un lien (#tarifs) ---- */
   const tarifs = document.getElementById('tarifs');
   if (tarifs) {
