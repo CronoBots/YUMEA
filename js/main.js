@@ -274,7 +274,6 @@
     const otherWrap = document.getElementById('g-other-wrap');
     const otherInp = document.getElementById('g-other');
     const valueEl = document.getElementById('g-value');
-    const emailOpt = document.getElementById('g-email-opt');
     const note = document.getElementById('giftNote');
     // Toutes les options sont dans le HTML ; on ne garde que celles du bon choisi
     // (masquer une <option> ne marche pas sur iPhone, d'où la reconstruction)
@@ -310,7 +309,6 @@
       otherWrap.hidden = !(mode === 'montant' && radio('g-amount') === 'autre');
       const a = amount();
       valueEl.textContent = a ? `${a} €` : '—';
-      emailOpt.textContent = radio('g-recv') === 'mail' ? '(pour recevoir le bon)' : '(facultatif)';
     };
     giftForm.querySelectorAll('input[name="g-bon"]').forEach((r) => r.addEventListener('change', fillSoins));
     giftForm.querySelectorAll('input[name="g-amount"]').forEach((r) =>
@@ -333,11 +331,9 @@
       if (mode === 'montant' && !amount()) {
         return showNote('Merci de choisir le montant du bon.', radio('g-amount') === 'autre' ? otherInp : null);
       }
+      if (!v('g-for')) return showNote('Le bon est nominatif : merci d’indiquer le nom de la personne à qui vous l’offrez.', document.getElementById('g-for'));
       if (!v('g-name')) return showNote('Merci d’indiquer votre prénom et votre nom.', document.getElementById('g-name'));
       if (!v('g-phone')) return showNote('Merci d’indiquer votre numéro de téléphone.', document.getElementById('g-phone'));
-      if (radio('g-recv') === 'mail' && !/^\S+@\S+\.\S+$/.test(v('g-email'))) {
-        return showNote('Merci d’indiquer votre e-mail pour recevoir le bon.', document.getElementById('g-email'));
-      }
       note.hidden = true;
       return true;
     };
@@ -349,12 +345,11 @@
       const what = radio('g-mode') === 'soin'
         ? `• Soin offert : ${v('g-soin')}\n• Valeur : ${a} €\n`
         : `• Montant : ${a} € (soin au choix de la personne)\n`;
-      const recv = radio('g-recv') === 'mail' ? 'par e-mail' : 'à retirer à l’institut (sur rendez-vous)';
       return `Bonjour, je souhaite offrir un bon cadeau.\n\n` +
         `• Bon : ${bonLabel()}\n` + what +
-        (v('g-for') ? `• Pour : ${v('g-for')}\n` : '') +
+        `• Pour : ${v('g-for')}\n` +
         (v('g-from') ? `• De la part de : ${v('g-from')}\n` : '') +
-        `• Réception : ${recv}\n` +
+        `• Retrait : à l’institut, sur rendez-vous\n` +
         `• Nom : ${v('g-name')}\n` +
         `• Téléphone : ${v('g-phone')}` +
         (v('g-email') ? `\n• E-mail : ${v('g-email')}` : '') +
