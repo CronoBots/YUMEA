@@ -43,7 +43,7 @@
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/eb-garamond-400.woff2" crossorigin />
 
   <link rel="stylesheet" href="css/fonts.css?v=2" />
-  <link rel="stylesheet" href="css/styles.css?v=47" />
+  <link rel="stylesheet" href="css/styles.css?v=48" />
 
   <script type="application/ld+json">
   {
@@ -145,10 +145,15 @@
       </a>
 
       <nav class="nav__links" aria-label="Navigation principale">
-        <a href="#fondatrice">La fondatrice</a>
-        <a href="#headspa">Head Spa japonais</a>
-        <a href="#kobido">Kobido</a>
-        <a href="#enfants">Soins enfants</a>
+        <a href="#fondatrice">Mon histoire</a>
+        <div class="nav__group">
+          <button type="button" class="nav__toggle" aria-expanded="false" aria-controls="sub-rituels">Mes rituels</button>
+          <div class="nav__sub" id="sub-rituels">
+            <a href="#headspa">Head Spa japonais</a>
+            <a href="#kobido">Kobido</a>
+            <a href="#enfants">Soins enfants</a>
+          </div>
+        </div>
         <div class="nav__group">
           <a href="#frederic" aria-haspopup="true">Frédéric Séré</a>
           <div class="nav__sub">
@@ -178,10 +183,13 @@
   <!-- Drawer mobile -->
   <div class="drawer" id="drawer" aria-hidden="true">
     <nav class="drawer__links" aria-label="Navigation mobile">
-      <a href="#fondatrice">La fondatrice</a>
-      <a href="#headspa">Head Spa japonais</a>
-      <a href="#kobido">Kobido</a>
-      <a href="#enfants">Soins enfants</a>
+      <a href="#fondatrice">Mon histoire</a>
+      <button type="button" class="drawer__toggle" aria-expanded="false" aria-controls="drawer-rituels">Mes rituels</button>
+      <div class="drawer__subgroup" id="drawer-rituels" hidden>
+        <a href="#headspa" class="drawer__sub">Head Spa japonais</a>
+        <a href="#kobido" class="drawer__sub">Kobido</a>
+        <a href="#enfants" class="drawer__sub">Soins enfants</a>
+      </div>
       <a href="#frederic">Frédéric Séré</a>
       <a href="#massage-assis" class="drawer__sub">Massage assis</a>
       <a href="#fasciatherapie" class="drawer__sub">Massage thérapeutique</a>
@@ -408,7 +416,7 @@
     <section class="section fondatrice leafbg" id="fondatrice">
       <div class="container split">
         <div class="split__body reveal">
-          <p class="eyebrow">La fondatrice</p>
+          <p class="eyebrow">Mon histoire</p>
           <h2 class="display">Une conviction devenue<br /><em>vocation.</em></h2>
           <div class="ornament ornament--left"><span class="orn-mark" aria-hidden="true"></span><span class="orn-line"></span></div>
           <p>YUMÉA est né d'une idée simple&nbsp;: le Head&nbsp;Spa ne doit pas être un soin à la mode, mais une véritable expérience fidèle à l'art du bien-être japonais.</p>
@@ -1048,6 +1056,6 @@
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V6M6 12l6-6 6 6"/></svg>
   </button>
 
-  <script src="js/main.js?v=11" defer></script>
+  <script src="js/main.js?v=12" defer></script>
 </body>
 </html>

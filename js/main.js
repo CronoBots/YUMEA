@@ -43,6 +43,36 @@
     );
   }
 
+  /* ---- Sous-menus : « Mes rituels » s'ouvre aussi au clic (téléphone, tablette, clavier) ---- */
+  const closeGroups = () =>
+    document.querySelectorAll('.nav__group.is-open').forEach((g) => {
+      g.classList.remove('is-open');
+      const t = g.querySelector('.nav__toggle');
+      if (t) t.setAttribute('aria-expanded', 'false');
+    });
+  document.querySelectorAll('.nav__toggle').forEach((btn) => {
+    const group = btn.closest('.nav__group');
+    btn.addEventListener('click', () => {
+      const open = !group.classList.contains('is-open');
+      closeGroups();
+      group.classList.toggle('is-open', open);
+      btn.setAttribute('aria-expanded', String(open));
+    });
+  });
+  document.addEventListener('click', (e) => { if (!e.target.closest('.nav__group')) closeGroups(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeGroups(); });
+  // Après un choix, le sous-menu se referme (sinon il resterait ouvert pendant le défilement)
+  document.querySelectorAll('.nav__sub a').forEach((a) => a.addEventListener('click', () => { closeGroups(); a.blur(); }));
+  // Menu mobile : « Mes rituels » se déplie au toucher
+  document.querySelectorAll('.drawer__toggle').forEach((btn) => {
+    const panel = document.getElementById(btn.getAttribute('aria-controls'));
+    btn.addEventListener('click', () => {
+      const open = btn.getAttribute('aria-expanded') !== 'true';
+      btn.setAttribute('aria-expanded', String(open));
+      panel.hidden = !open;
+    });
+  });
+
   /* ---- Smooth scroll on anchor links (JS only, so touch scrolling stays native) ---- */
   document.querySelectorAll('a[href^="#"]').forEach((a) => {
     a.addEventListener('click', (e) => {
