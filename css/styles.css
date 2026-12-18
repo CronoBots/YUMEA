@@ -306,7 +306,9 @@ section[id]:not(#hero){scroll-margin-top:84px}
 .collab__body h3{font-family:var(--font-serif);font-weight:500;font-size:1.65rem;line-height:1.15;color:var(--emerald)}
 .collab__body p{font-size:1rem;line-height:1.55}
 .collab__quote{margin:.35rem 0 0;padding-left:1rem;border-left:2px solid var(--gold-400);font-family:var(--font-serif);font-style:italic;font-size:1.12rem;line-height:1.5;color:var(--emerald)}
-.collab__link{align-self:flex-start;margin-top:.5rem;padding:.35rem 0;font-family:var(--font-sans);font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-700);border-bottom:1px solid var(--gold-400)}
+.collab__quote cite{display:block;margin-top:.4rem;font-family:var(--font-sans);font-style:normal;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.collab__links{display:flex;flex-direction:column;align-items:flex-start;gap:.35rem;margin-top:.5rem}
+.collab__link{align-self:flex-start;padding:.35rem 0;font-family:var(--font-sans);font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-700);border-bottom:1px solid var(--gold-400)}
 .collab__link::after{content:" →"}
 .collab__link:hover{color:var(--emerald);border-color:var(--emerald)}
 @media (max-width:900px){.collab__grid{grid-template-columns:1fr;max-width:30rem}}
