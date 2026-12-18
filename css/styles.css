@@ -194,12 +194,13 @@ section[id]:not(#hero){scroll-margin-top:84px}
 /* ---------- L'INSTITUT (photo encadrée, entièrement visible) ---------- */
 .institut{background:var(--cream-2)}
 .brand--hair .brand__media > .photo{aspect-ratio:2/3;max-width:300px}
-.institut__mosaic{display:grid;grid-template-columns:repeat(6,1fr);grid-template-areas:"fac fac fac fac cab cab" "fac fac fac fac dif let" "fac fac fac fac mir sus";gap:clamp(.5rem,1.2vw,.9rem);max-width:1040px;margin:clamp(2rem,4vw,3rem) auto 0}
+.institut__mosaic{display:grid;grid-template-columns:repeat(6,1fr);grid-template-areas:"fac fac fac fac dif let" "fac fac fac fac mir sus";gap:clamp(.5rem,1.2vw,.9rem);max-width:1040px;margin:clamp(2rem,4vw,3rem) auto 0}
 .institut__tile{aspect-ratio:1;margin:0;border-radius:16px;overflow:hidden;border:4px solid #fff;box-shadow:0 24px 50px -30px rgba(18,58,43,.5)}
 .institut__tile img{width:100%;height:100%;object-fit:cover;display:block}
 .institut__tile--facade{grid-area:fac;aspect-ratio:auto}
-.i-cab{grid-area:cab;aspect-ratio:2/1}
+.i-dif,.i-let,.i-mir,.i-sus{aspect-ratio:2/3}
 .i-dif{grid-area:dif}.i-let{grid-area:let}.i-mir{grid-area:mir}.i-sus{grid-area:sus}
+.i-let img{object-position:right center}
 .institut__cta{margin-top:clamp(1.6rem,3vw,2.2rem)}
 
 /* ---------- EXPÉRIENCE ---------- */
@@ -594,10 +595,9 @@ section[id]:not(#hero){scroll-margin-top:84px}
   .split__body p{max-width:none}
   .pills{justify-content:center}
   .ornament--left{justify-content:center;margin:1.2rem auto}
-  .institut__mosaic{grid-template-columns:1fr 1fr;grid-template-areas:"fac fac" "cab dif" "let mir" "sus sus"}
+  .institut__mosaic{grid-template-columns:1fr 1fr;grid-template-areas:"fac fac" "dif let" "mir sus"}
   .institut__tile--facade{aspect-ratio:4/3}
-  .i-cab{aspect-ratio:1}
-  .i-sus{aspect-ratio:2/1}
+  .i-dif,.i-let,.i-mir,.i-sus{aspect-ratio:1}
   .frederic__duo{grid-template-columns:1fr 1fr}
   .cadeaux__gallery,.trio{grid-template-columns:1fr 1fr;max-width:24rem}
   .cadeaux__main,.trio__main{grid-column:1/-1;order:-1}
