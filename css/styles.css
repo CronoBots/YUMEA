@@ -762,7 +762,8 @@ section[id]:not(#hero){scroll-margin-top:84px}
   .steps--photos .step__body h3{font-size:1.08rem}
   .steps--photos .step__body p{font-size:.9rem;line-height:1.45}
 }
-.kobido__duo{display:grid;grid-template-columns:1fr 1fr;gap:clamp(.6rem,1.6vw,1rem);max-width:620px;margin:clamp(1.8rem,4vw,2.4rem) auto 0}
-.kobido__duo .photo{aspect-ratio:3/4}
+.kobido__duo{display:grid;grid-template-columns:1fr 1fr;gap:clamp(.6rem,1.6vw,1rem);max-width:900px;margin:clamp(1.8rem,4vw,2.4rem) auto 0}
+.kobido__duo .photo{aspect-ratio:3/2}
+@media (max-width:560px){.kobido__duo{grid-template-columns:1fr;max-width:26rem}}
 .trio--perso + .duo{margin-top:clamp(1.6rem,3vw,2.4rem)}
 .amp{font-style:normal}
