@@ -200,7 +200,6 @@ section[id]:not(#hero){scroll-margin-top:84px}
 .institut__tile--facade{grid-area:fac;aspect-ratio:auto}
 .i-dif,.i-let,.i-mir,.i-sus{aspect-ratio:2/3}
 .i-dif{grid-area:dif}.i-let{grid-area:let}.i-mir{grid-area:mir}.i-sus{grid-area:sus}
-.i-let img{object-position:right center}
 .institut__cta{margin-top:clamp(1.6rem,3vw,2.2rem)}
 
 /* ---------- EXPÉRIENCE ---------- */
