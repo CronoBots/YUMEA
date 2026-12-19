@@ -191,9 +191,12 @@
         <a href="#kobido" class="drawer__sub">Kobido</a>
         <a href="#enfants" class="drawer__sub">Soins enfants</a>
       </div>
-      <a href="#frederic">Frédéric Séré</a>
-      <a href="#massage-assis" class="drawer__sub">Massage assis</a>
-      <a href="#fasciatherapie" class="drawer__sub">Massage thérapeutique</a>
+      <button type="button" class="drawer__toggle" aria-expanded="false" aria-controls="drawer-frederic">Frédéric Séré</button>
+      <div class="drawer__subgroup" id="drawer-frederic" hidden>
+        <a href="#frederic" class="drawer__sub">Présentation</a>
+        <a href="#massage-assis" class="drawer__sub">Massage assis</a>
+        <a href="#fasciatherapie" class="drawer__sub">Massage thérapeutique</a>
+      </div>
       <a href="#produits">Produits</a>
       <a href="#cadeaux">Bons cadeaux</a>
       <a href="#collaborations">Mes collaborations</a>
@@ -1110,6 +1113,6 @@
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V6M6 12l6-6 6 6"/></svg>
   </button>
 
-  <script src="js/main.js?v=12" defer></script>
+  <script src="js/main.js?v=13" defer></script>
 </body>
 </html>

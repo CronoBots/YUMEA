@@ -63,13 +63,17 @@
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeGroups(); });
   // Après un choix, le sous-menu se referme (sinon il resterait ouvert pendant le défilement)
   document.querySelectorAll('.nav__sub a').forEach((a) => a.addEventListener('click', () => { closeGroups(); a.blur(); }));
-  // Menu mobile : « Mes rituels » se déplie au toucher
-  document.querySelectorAll('.drawer__toggle').forEach((btn) => {
-    const panel = document.getElementById(btn.getAttribute('aria-controls'));
+  // Menu mobile : « Mes rituels » et « Frédéric Séré » se déplient au toucher (un seul ouvert à la fois)
+  const drawerToggles = document.querySelectorAll('.drawer__toggle');
+  const setDrawerGroup = (btn, open) => {
+    btn.setAttribute('aria-expanded', String(open));
+    document.getElementById(btn.getAttribute('aria-controls')).hidden = !open;
+  };
+  drawerToggles.forEach((btn) => {
     btn.addEventListener('click', () => {
       const open = btn.getAttribute('aria-expanded') !== 'true';
-      btn.setAttribute('aria-expanded', String(open));
-      panel.hidden = !open;
+      drawerToggles.forEach((other) => { if (other !== btn) setDrawerGroup(other, false); });
+      setDrawerGroup(btn, open);
     });
   });
 
