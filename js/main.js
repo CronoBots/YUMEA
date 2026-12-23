@@ -366,6 +366,7 @@
         return showNote('Merci de choisir le montant du bon.', radio('g-amount') === 'autre' ? otherInp : null);
       }
       if (!v('g-for')) return showNote('Le bon est nominatif : merci d’indiquer le nom de la personne à qui vous l’offrez.', document.getElementById('g-for'));
+      if (!v('g-from')) return showNote('Merci d’indiquer de la part de qui est offert le bon : ce nom est écrit sur le bon.', document.getElementById('g-from'));
       if (!v('g-name')) return showNote('Merci d’indiquer votre prénom et votre nom.', document.getElementById('g-name'));
       if (!v('g-phone')) return showNote('Merci d’indiquer votre numéro de téléphone.', document.getElementById('g-phone'));
       note.hidden = true;
@@ -382,12 +383,12 @@
       return `Bonjour, je souhaite offrir un bon cadeau.\n\n` +
         `• Bon : ${bonLabel()}\n` + what +
         `• Pour : ${v('g-for')}\n` +
-        (v('g-from') ? `• De la part de : ${v('g-from')}\n` : '') +
+        `• De la part de : ${v('g-from')}\n` +
         `• Retrait : à l’institut, sur rendez-vous\n` +
         `• Nom : ${v('g-name')}\n` +
         `• Téléphone : ${v('g-phone')}` +
         (v('g-email') ? `\n• E-mail : ${v('g-email')}` : '') +
-        (v('g-msg') ? `\n• Message : ${v('g-msg')}` : '');
+        (v('g-msg') ? `\n• Question / précision (pas pour le bon) : ${v('g-msg')}` : '');
     };
 
     document.getElementById('giftWa').addEventListener('click', () => {
