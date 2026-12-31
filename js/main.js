@@ -261,11 +261,17 @@
       `• Nom : ${val('f-name')}\n` +
       `• Téléphone : ${val('f-phone')}` +
       (val('f-email') ? `\n• E-mail : ${val('f-email')}` : '') +
-      (val('f-msg') ? `\n• Message : ${val('f-msg')}` : '');
+      (val('f-msg') ? `\n• Message : ${val('f-msg')}` : '') +
+      (document.getElementById('f-news').checked ? `\n• Newsletter : OUI, j’accepte de recevoir les nouveautés et offres par e-mail` : '');
 
     const isValid = () => {
       if (!val('f-rituel') || !val('f-date') || !val('f-time') || !val('f-name') || !val('f-phone')) {
         showNote('Merci de renseigner le rituel, la date, le créneau, votre nom et votre téléphone.');
+        return false;
+      }
+      if (document.getElementById('f-news').checked && !val('f-email')) {
+        showNote('Pour recevoir la newsletter, merci d’indiquer votre adresse e-mail.');
+        document.getElementById('f-email').focus();
         return false;
       }
       if (isWeekend(val('f-date'))) {
@@ -369,6 +375,7 @@
       if (!v('g-from')) return showNote('Merci d’indiquer de la part de qui est offert le bon : ce nom est écrit sur le bon.', document.getElementById('g-from'));
       if (!v('g-name')) return showNote('Merci d’indiquer votre prénom et votre nom.', document.getElementById('g-name'));
       if (!v('g-phone')) return showNote('Merci d’indiquer votre numéro de téléphone.', document.getElementById('g-phone'));
+      if (document.getElementById('g-news').checked && !v('g-email')) return showNote('Pour recevoir la newsletter, merci d’indiquer votre adresse e-mail.', document.getElementById('g-email'));
       note.hidden = true;
       return true;
     };
@@ -388,6 +395,7 @@
         `• Nom : ${v('g-name')}\n` +
         `• Téléphone : ${v('g-phone')}` +
         (v('g-email') ? `\n• E-mail : ${v('g-email')}` : '') +
+        (document.getElementById('g-news').checked ? `\n• Newsletter : OUI, j’accepte de recevoir les nouveautés et offres par e-mail` : '') +
         (v('g-msg') ? `\n• Question / précision (pas pour le bon) : ${v('g-msg')}` : '');
     };
 
